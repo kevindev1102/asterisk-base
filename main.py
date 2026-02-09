@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 from ami import create_extension, delete_extension, list_extensions, get_active_channels, get_sip_peers
 from cdr import minutes_by_extension, calls_by_extension, summary_by_date, recent_calls
+from config import API_HOST, API_PORT
 
 app = FastAPI(
     title="Asterisk API",
@@ -126,3 +127,9 @@ def get_recent(limit: int = Query(50, description="Cantidad de registros")):
 @app.get("/health", tags=["System"])
 def health():
     return {"status": "ok"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("main:app", host=API_HOST, port=API_PORT, reload=False)
